@@ -79,10 +79,11 @@ systemctl restart dsh-remote-relay
 
 ## 与 DSH 版本的关系
 
-中转**不感知** DSH 版本：它只读 8 字节帧头、按 channel 转发，房间密钥从不经过它。所以桌面端升级
-（0.2.x 任意版本）都不需要动这里 —— 只需要确认插件侧 `FRAME` 常量、握手
+中转**不感知** DSH 版本：它只读 8 字节帧头、按 channel 转发，房间密钥从不经过它。所以 DSH 升级
+（0.2.x 任意版本、0.3.x）都不需要动这里 —— 只需要确认插件侧 `FRAME` 常量、握手
 `{"v":1,"role","room","salt"}` 与 HKDF 标签（`dshm/c2h`、`dshm/h2c`）没变，那是本仓库与
-dsh-remote-plugin、dsh-remote-android 之间的契约。
+dsh-remote-plugin、dsh-remote-android 之间的契约。DSH 0.3 的认证变化（入口令牌 / 路由 Peer）
+发生在桌面插件的宿主侧，流经中转的 HTTP 字节不变；0.3.0-rc.2 上已用当前 relay.js 验证通过。
 
 升级桌面端后建议跑一遍：`node ../dsh-remote-plugin/test/relay-e2e.mjs`。
 
